@@ -1,8 +1,0 @@
-font-family = MesloLGS Nerd Font
-font-size = 13
-
-macos-option-as-alt = left
-
-keybind = ctrl+key_b=text:\x02
-
-theme = Gruvbox Dark

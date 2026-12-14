@@ -91,7 +91,6 @@ ensure_cmds \
 
 brew_install mermaid-cli
 
-brew_install_cask ghostty
 brew_install_cask font-meslo-lg-nerd-font
 
 ensure_tmux_terminfo() {

@@ -7,7 +7,6 @@ dotfiles-install:
 	./scripts/link.sh $(ROOT)/files/gitconfig ~/.gitconfig
 	./scripts/link.sh $(ROOT)/files/gitignore_global ~/.gitignore_global
 	./scripts/link.sh $(ROOT)/files/tmux.conf ~/.tmux.conf
-	./scripts/link.sh $(ROOT)/files/ghostty/config ~/.config/ghostty/config
 	./scripts/link.sh $(ROOT)/files/rex/init.lua ~/.config/rex/init.lua
 	@if [ ! -e ~/.gitconfig.local ]; then \
 		cp $(ROOT)/files/gitconfig.local.example ~/.gitconfig.local; \

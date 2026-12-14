@@ -1,6 +1,6 @@
 # Dotfiles
 
-Personal configuration for Neovim, Git, tmux, Ghostty, and Rex.
+Personal configuration for Neovim, Git, tmux, and Rex.
 
 ## Prerequisites
 
@@ -9,7 +9,7 @@ Personal configuration for Neovim, Git, tmux, Ghostty, and Rex.
 * Git
 * make
 
-`make deps-install` installs mise via the official [mise.run installer](https://mise.jdx.dev/installing-mise.html) to `~/.local/bin/mise`. Other dependencies are installed via Homebrew, including Ghostty and the `MesloLGS Nerd Font` used by the default terminal config. See `scripts/install-deps.sh` for the full list.
+`make deps-install` installs mise via the official [mise.run installer](https://mise.jdx.dev/installing-mise.html) to `~/.local/bin/mise`. Other dependencies are installed via Homebrew, including `MesloLGS Nerd Font` for terminal icons. See `scripts/install-deps.sh` for the full list.
 
 ## Setup
 
@@ -17,7 +17,7 @@ Personal configuration for Neovim, Git, tmux, Ghostty, and Rex.
 2. Navigate to the repository: `cd dotfiles`
 3. Install dependencies: `make deps-install`
 4. Install Neovim config: `make nvim-install`
-5. Install Git/tmux/Ghostty/Rex configs: `make dotfiles-install`
+5. Install Git/tmux/Rex configs: `make dotfiles-install`
 6. Activate mise in your shell as described below.
 
 ## Rex tab navigation (macOS)
@@ -49,7 +49,9 @@ Run `rex config reload` and check `rex keymap` for any remaining overrides.
 ## Markdown diagrams
 
 Neovim displays fenced `mermaid` blocks as inline images through `snacks.image`.
-Use Ghostty (or Kitty); tmux passthrough is already enabled in this repository.
+Use a terminal that `snacks.image` recognizes as supporting the Kitty graphics
+protocol, such as Kitty. In Rex, diagrams may appear as source text.
+The tmux configuration already enables passthrough.
 The Markdown Tree-sitter parser must be available (included with Neovim 0.12).
 
 `make deps-install` installs ImageMagick and Mermaid CLI (`mmdc`). Install Google
