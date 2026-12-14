@@ -1,6 +1,6 @@
 # Dotfiles
 
-Personal configuration for Neovim, Git, tmux, and Ghostty.
+Personal configuration for Neovim, Git, tmux, Ghostty, and Rex.
 
 ## Prerequisites
 
@@ -17,8 +17,34 @@ Personal configuration for Neovim, Git, tmux, and Ghostty.
 2. Navigate to the repository: `cd dotfiles`
 3. Install dependencies: `make deps-install`
 4. Install Neovim config: `make nvim-install`
-5. Install Git/tmux/Ghostty configs: `make dotfiles-install`
+5. Install Git/tmux/Ghostty/Rex configs: `make dotfiles-install`
 6. Activate mise in your shell as described below.
+
+## Rex tab navigation (macOS)
+
+`make dotfiles-install` links `files/rex/init.lua` to `~/.config/rex/init.lua`.
+To install just this config from the repository root and load it in Rex, run
+
+```sh
+./scripts/link.sh "$PWD/files/rex/init.lua" ~/.config/rex/init.lua
+rex config check && rex config reload
+rex keymap
+```
+
+* `Cmd+1` through `Cmd+9` select tabs by position in the current session.
+  Counting starts at 1 and follows the current tab order. Missing positions
+  leave focus unchanged.
+* `Cmd+Shift+B` switches between the two most recently focused tabs across
+  sessions on the same Rex server. It uses Rex's focus history, including clicks and keyboard
+  navigation, and skips other panes in the current tab.
+
+The bindings leave tab names and sidebar hints unchanged. Any global shortcut
+numbers shown by Rex may differ from the positions within a session.
+
+To roll back, remove the symlink with `unlink ~/.config/rex/init.lua`.
+If the installer saved a previous config, move the corresponding
+`~/.config/rex/init.lua.bak.<timestamp>` back to `~/.config/rex/init.lua`.
+Run `rex config reload` and check `rex keymap` for any remaining overrides.
 
 ## Markdown diagrams
 
